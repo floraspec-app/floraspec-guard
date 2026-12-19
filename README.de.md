@@ -4,7 +4,7 @@
 
 <p align="center"><b>Ein kleiner, eigenständiger Wächter für einen Pflanzenplatz: Touch-Display, Klima- und Bodensensor, Kamera.<br>Eigenes WLAN, keine Cloud, kein PC nötig.</b></p>
 
-<p align="center"><a href="README.md">🇬🇧 English</a> · <a href="docs/TECHNIK.md">🔧 Technik</a> · <a href="https://github.com/artetremo-cell/floraspec-guard/releases">⬇ Download</a> · <a href="https://github.com/artetremo-cell/floraspec-guard/issues">🐞 Problem melden</a> · <a href="https://github.com/artetremo-cell/floraspec">🌱 FloraSpec</a></p>
+<p align="center"><a href="README.md">🇬🇧 English</a> · <a href="docs/TECHNIK.md">🔧 Technik</a> · <a href="https://github.com/floraspec-app/floraspec-guard/releases">⬇ Download</a> · <a href="https://github.com/floraspec-app/floraspec-guard/issues">🐞 Problem melden</a> · <a href="https://github.com/artetremo-cell/floraspec">🌱 FloraSpec</a></p>
 
 > [!WARNING]
 > **Beta – in Arbeit.** FloraSpec Guard ist ein Hobbyprojekt in aktiver Entwicklung. Es läuft bei mir jeden Tag an meinem Pflanzenplatz, ist aber **nicht fertig**: Rechne mit Fehlern und Änderungen von Version zu Version.
@@ -61,7 +61,7 @@ Das System läuft **komplett allein** – ohne PC, Server oder Internet. Später
    | `firmware/sensor` | `esp32:esp32:esp32:PartitionScheme=min_spiffs` (bei GigaDevice-Flash `,FlashMode=dio` anhängen) |
    | `firmware/kamera` | `esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB` |
 
-   Oder die fertigen `*-komplett.bin` aus dem [Release](https://github.com/artetremo-cell/floraspec-guard/releases) an Adresse `0x0` flashen, z. B. `esptool.py write_flash 0x0 kopf-komplett.bin`.
+   Oder die fertigen `*-komplett.bin` aus dem [Release](https://github.com/floraspec-app/floraspec-guard/releases) an Adresse `0x0` flashen, z. B. `esptool.py write_flash 0x0 kopf-komplett.bin`.
 2. **Kopf**: flashen, SD-Karte rein. Beim ersten Start erzeugt er das WLAN `FloraSpec-XXXX` mit Zufallspasswort und ein Web-Login – steht am Display unter Menü → *Netz*.
 3. **Sensor und Kamera**: per USB flashen, dann in der seriellen Konsole (115200 Baud) eingeben: `wlan FloraSpec-XXXX|<passwort>`. Den Kopf finden sie selbst.
 4. Optional: Menü → *Netz* → *Heimnetz*, damit der Kopf einmal am Tag die Uhrzeit aus deinem Heim-WLAN holt. Sonst kommt die Uhrzeit vom Handy, sobald du die Webseite öffnest.

@@ -4,7 +4,7 @@
 
 <p align="center"><b>A small, self-contained guard for one plant spot: touch display, climate and soil sensor, camera.<br>Its own WiFi, no cloud, no PC needed.</b></p>
 
-<p align="center"><a href="README.de.md">🇩🇪 Deutsch</a> · <a href="docs/TECHNIK.md">🔧 Technical details (German)</a> · <a href="https://github.com/artetremo-cell/floraspec-guard/releases">⬇ Download</a> · <a href="https://github.com/artetremo-cell/floraspec-guard/issues">🐞 Report a problem</a> · <a href="https://github.com/artetremo-cell/floraspec">🌱 FloraSpec</a></p>
+<p align="center"><a href="README.de.md">🇩🇪 Deutsch</a> · <a href="docs/TECHNIK.md">🔧 Technical details (German)</a> · <a href="https://github.com/floraspec-app/floraspec-guard/releases">⬇ Download</a> · <a href="https://github.com/floraspec-app/floraspec-guard/issues">🐞 Report a problem</a> · <a href="https://github.com/artetremo-cell/floraspec">🌱 FloraSpec</a></p>
 
 > [!WARNING]
 > **Beta – work in progress.** FloraSpec Guard is a hobby project under active development. It runs at my own plant spot every day, but it is **not finished**: expect bugs and changes between versions. The display and the web page are in **German** for now.
@@ -59,7 +59,7 @@ It works **completely on its own** – no PC, no server, no internet. Later it c
    | `firmware/sensor` | `esp32:esp32:esp32:PartitionScheme=min_spiffs` (add `,FlashMode=dio` for GigaDevice flash) |
    | `firmware/kamera` (camera) | `esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB` |
 
-   Or take the ready-made `*-komplett.bin` files from the [release](https://github.com/artetremo-cell/floraspec-guard/releases) and flash them to address `0x0`, e.g. `esptool.py write_flash 0x0 kopf-komplett.bin`.
+   Or take the ready-made `*-komplett.bin` files from the [release](https://github.com/floraspec-app/floraspec-guard/releases) and flash them to address `0x0`, e.g. `esptool.py write_flash 0x0 kopf-komplett.bin`.
 2. **Head**: flash it, put an SD card in. On first start it creates the WiFi `FloraSpec-XXXX` with a random password and a web login – see display → menu → *Netz*.
 3. **Sensor and camera**: flash via USB, then type into the serial console (115200 baud): `wlan FloraSpec-XXXX|<password>`. They find the head on their own.
 4. Optional: display → menu → *Netz* → *Heimnetz* to let the head fetch the time from your home WiFi once a day. Otherwise the time comes from your phone as soon as you open the web page.
